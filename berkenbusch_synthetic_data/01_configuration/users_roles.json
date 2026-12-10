@@ -1,0 +1,17 @@
+[
+  {
+    "user_id": "USR_001",
+    "name": "Alex Admin",
+    "role": "ADMIN"
+  },
+  {
+    "user_id": "USR_002",
+    "name": "Robin Driver",
+    "role": "DRIVER"
+  },
+  {
+    "user_id": "USR_003",
+    "name": "Taylor Inspector",
+    "role": "GAS_INSPECTOR"
+  }
+]

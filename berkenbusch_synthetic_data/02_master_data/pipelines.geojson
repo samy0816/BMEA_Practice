@@ -1,0 +1,906 @@
+{
+  "type": "FeatureCollection",
+  "name": "pipelines",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "PIPE_001",
+      "properties": {
+        "pipeline_id": "PIPE_001",
+        "city_id": "CITY_001",
+        "area_id": "AREA_001",
+        "material_id": "MAT_003",
+        "diameter_mm": 80,
+        "pressure_level": "MEDIUM",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.999151303884286,
+            49.20063009894805
+          ],
+          [
+            6.998176993095025,
+            49.20161249866447
+          ],
+          [
+            6.997013505334432,
+            49.20245353879096
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_002",
+      "properties": {
+        "pipeline_id": "PIPE_002",
+        "city_id": "CITY_001",
+        "area_id": "AREA_002",
+        "material_id": "MAT_003",
+        "diameter_mm": 200,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.00225312505296,
+            49.201261996206725
+          ],
+          [
+            7.002866865838935,
+            49.20368669210216
+          ],
+          [
+            7.003431610574559,
+            49.20593857230726
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_003",
+      "properties": {
+        "pipeline_id": "PIPE_003",
+        "city_id": "CITY_001",
+        "area_id": "AREA_003",
+        "material_id": "MAT_002",
+        "diameter_mm": 100,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.011368693071532,
+            49.20295935451572
+          ],
+          [
+            7.012464824536643,
+            49.20513923690592
+          ],
+          [
+            7.013833228548652,
+            49.20738102777759
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_004",
+      "properties": {
+        "pipeline_id": "PIPE_004",
+        "city_id": "CITY_001",
+        "area_id": "AREA_001",
+        "material_id": "MAT_001",
+        "diameter_mm": 200,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.001015650023613,
+            49.20349666981503
+          ],
+          [
+            6.998618877232261,
+            49.20243472065349
+          ],
+          [
+            6.99594410894783,
+            49.20128979066686
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_005",
+      "properties": {
+        "pipeline_id": "PIPE_005",
+        "city_id": "CITY_001",
+        "area_id": "AREA_002",
+        "material_id": "MAT_003",
+        "diameter_mm": 100,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.007775612482012,
+            49.20388251627031
+          ],
+          [
+            7.006587866660353,
+            49.206101202350844
+          ],
+          [
+            7.005305305036803,
+            49.20803052291113
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_006",
+      "properties": {
+        "pipeline_id": "PIPE_006",
+        "city_id": "CITY_001",
+        "area_id": "AREA_003",
+        "material_id": "MAT_002",
+        "diameter_mm": 200,
+        "pressure_level": "MEDIUM",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.009002169717446,
+            49.20249666413599
+          ],
+          [
+            7.009609739239834,
+            49.201655775733606
+          ],
+          [
+            7.010431076053132,
+            49.20113408618769
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_007",
+      "properties": {
+        "pipeline_id": "PIPE_007",
+        "city_id": "CITY_001",
+        "area_id": "AREA_001",
+        "material_id": "MAT_003",
+        "diameter_mm": 100,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.9963542373699825,
+            49.20366849044209
+          ],
+          [
+            6.997916384929381,
+            49.20509117966679
+          ],
+          [
+            6.999331694356349,
+            49.206856746883815
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_008",
+      "properties": {
+        "pipeline_id": "PIPE_008",
+        "city_id": "CITY_001",
+        "area_id": "AREA_002",
+        "material_id": "MAT_001",
+        "diameter_mm": 100,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.00302529463007,
+            49.20389099006417
+          ],
+          [
+            7.005471362374411,
+            49.205163339627816
+          ],
+          [
+            7.007871870323735,
+            49.20628799779066
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_009",
+      "properties": {
+        "pipeline_id": "PIPE_009",
+        "city_id": "CITY_001",
+        "area_id": "AREA_003",
+        "material_id": "MAT_001",
+        "diameter_mm": 200,
+        "pressure_level": "MEDIUM",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.013456268697857,
+            49.204090716040604
+          ],
+          [
+            7.011315826278141,
+            49.206532949899845
+          ],
+          [
+            7.0091216398172405,
+            49.208800852342506
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_010",
+      "properties": {
+        "pipeline_id": "PIPE_010",
+        "city_id": "CITY_001",
+        "area_id": "AREA_001",
+        "material_id": "MAT_003",
+        "diameter_mm": 200,
+        "pressure_level": "MEDIUM",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.000590141169469,
+            49.206314237205845
+          ],
+          [
+            6.998512156176202,
+            49.204015008988605
+          ],
+          [
+            6.996238179997261,
+            49.20168459893963
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_011",
+      "properties": {
+        "pipeline_id": "PIPE_011",
+        "city_id": "CITY_001",
+        "area_id": "AREA_002",
+        "material_id": "MAT_001",
+        "diameter_mm": 100,
+        "pressure_level": "MEDIUM",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.004190379136453,
+            49.2095753971575
+          ],
+          [
+            7.00363660888292,
+            49.20740231258311
+          ],
+          [
+            7.00287821290336,
+            49.20494034568098
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_012",
+      "properties": {
+        "pipeline_id": "PIPE_012",
+        "city_id": "CITY_001",
+        "area_id": "AREA_003",
+        "material_id": "MAT_001",
+        "diameter_mm": 80,
+        "pressure_level": "MEDIUM",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.012232266313627,
+            49.2039398592674
+          ],
+          [
+            7.012131304861332,
+            49.204344249475994
+          ],
+          [
+            7.012229212113051,
+            49.204706058967616
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_013",
+      "properties": {
+        "pipeline_id": "PIPE_013",
+        "city_id": "CITY_001",
+        "area_id": "AREA_001",
+        "material_id": "MAT_003",
+        "diameter_mm": 150,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.999909112564924,
+            49.203529614351886
+          ],
+          [
+            6.9983167881196024,
+            49.20278116967045
+          ],
+          [
+            6.997121867421399,
+            49.20185505133997
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_014",
+      "properties": {
+        "pipeline_id": "PIPE_014",
+        "city_id": "CITY_001",
+        "area_id": "AREA_002",
+        "material_id": "MAT_002",
+        "diameter_mm": 100,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.005045065824345,
+            49.20137897956973
+          ],
+          [
+            7.005393145299426,
+            49.204640733227166
+          ],
+          [
+            7.005735094468923,
+            49.208143358003184
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_015",
+      "properties": {
+        "pipeline_id": "PIPE_015",
+        "city_id": "CITY_001",
+        "area_id": "AREA_003",
+        "material_id": "MAT_001",
+        "diameter_mm": 80,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.012247141562166,
+            49.204895172513865
+          ],
+          [
+            7.011012511326935,
+            49.20444000770788
+          ],
+          [
+            7.0093896239885485,
+            49.20373942305806
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_016",
+      "properties": {
+        "pipeline_id": "PIPE_016",
+        "city_id": "CITY_001",
+        "area_id": "AREA_001",
+        "material_id": "MAT_001",
+        "diameter_mm": 100,
+        "pressure_level": "MEDIUM",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.000550989648664,
+            49.20911193489674
+          ],
+          [
+            6.998054429957785,
+            49.207095764445725
+          ],
+          [
+            6.995902500252131,
+            49.20487111226251
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_017",
+      "properties": {
+        "pipeline_id": "PIPE_017",
+        "city_id": "CITY_001",
+        "area_id": "AREA_002",
+        "material_id": "MAT_003",
+        "diameter_mm": 100,
+        "pressure_level": "MEDIUM",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.007621512254269,
+            49.201919168022556
+          ],
+          [
+            7.006577677732631,
+            49.2041214814289
+          ],
+          [
+            7.005162352886187,
+            49.20598066404084
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_018",
+      "properties": {
+        "pipeline_id": "PIPE_018",
+        "city_id": "CITY_001",
+        "area_id": "AREA_003",
+        "material_id": "MAT_001",
+        "diameter_mm": 150,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.011074088159985,
+            49.20657952002867
+          ],
+          [
+            7.010979672010635,
+            49.20752714704916
+          ],
+          [
+            7.010924066948172,
+            49.20867644957872
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_019",
+      "properties": {
+        "pipeline_id": "PIPE_019",
+        "city_id": "CITY_001",
+        "area_id": "AREA_001",
+        "material_id": "MAT_001",
+        "diameter_mm": 150,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.998851411148283,
+            49.202517055539886
+          ],
+          [
+            6.997824117751441,
+            49.201676672679106
+          ],
+          [
+            6.996691941988782,
+            49.20105313639128
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_020",
+      "properties": {
+        "pipeline_id": "PIPE_020",
+        "city_id": "CITY_001",
+        "area_id": "AREA_002",
+        "material_id": "MAT_003",
+        "diameter_mm": 200,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.005083049236211,
+            49.20296199082847
+          ],
+          [
+            7.0050880815086325,
+            49.20431442472871
+          ],
+          [
+            7.004914431728349,
+            49.20536095216883
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_021",
+      "properties": {
+        "pipeline_id": "PIPE_021",
+        "city_id": "CITY_001",
+        "area_id": "AREA_003",
+        "material_id": "MAT_002",
+        "diameter_mm": 80,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.013336433955839,
+            49.20782897237945
+          ],
+          [
+            7.011565839866344,
+            49.20452979938438
+          ],
+          [
+            7.009850404830923,
+            49.2012917634909
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_022",
+      "properties": {
+        "pipeline_id": "PIPE_022",
+        "city_id": "CITY_001",
+        "area_id": "AREA_001",
+        "material_id": "MAT_001",
+        "diameter_mm": 200,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.995755594354585,
+            49.20709956501366
+          ],
+          [
+            6.997802837904677,
+            49.20426693435672
+          ],
+          [
+            7.000096809397055,
+            49.20140527509665
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_023",
+      "properties": {
+        "pipeline_id": "PIPE_023",
+        "city_id": "CITY_001",
+        "area_id": "AREA_002",
+        "material_id": "MAT_001",
+        "diameter_mm": 80,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.003700798182046,
+            49.20269821932051
+          ],
+          [
+            7.005736517824138,
+            49.20360764121248
+          ],
+          [
+            7.007483158182419,
+            49.20447680285449
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_024",
+      "properties": {
+        "pipeline_id": "PIPE_024",
+        "city_id": "CITY_001",
+        "area_id": "AREA_003",
+        "material_id": "MAT_001",
+        "diameter_mm": 100,
+        "pressure_level": "MEDIUM",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.014168019633647,
+            49.20820800075661
+          ],
+          [
+            7.011824021327608,
+            49.2064983656724
+          ],
+          [
+            7.009709025182209,
+            49.204867898354145
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_025",
+      "properties": {
+        "pipeline_id": "PIPE_025",
+        "city_id": "CITY_001",
+        "area_id": "AREA_001",
+        "material_id": "MAT_003",
+        "diameter_mm": 200,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.995412644886328,
+            49.2039918801698
+          ],
+          [
+            6.998038208483851,
+            49.20588617172759
+          ],
+          [
+            7.000835572698215,
+            49.20762319008251
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_026",
+      "properties": {
+        "pipeline_id": "PIPE_026",
+        "city_id": "CITY_001",
+        "area_id": "AREA_002",
+        "material_id": "MAT_001",
+        "diameter_mm": 200,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.003180734154637,
+            49.20240284826541
+          ],
+          [
+            7.002619634429131,
+            49.20471125707904
+          ],
+          [
+            7.002409768646443,
+            49.20716878204486
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_027",
+      "properties": {
+        "pipeline_id": "PIPE_027",
+        "city_id": "CITY_001",
+        "area_id": "AREA_003",
+        "material_id": "MAT_002",
+        "diameter_mm": 80,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.009067026867741,
+            49.20507202217234
+          ],
+          [
+            7.01122463591223,
+            49.203195936897394
+          ],
+          [
+            7.013727876266018,
+            49.20103039626087
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_028",
+      "properties": {
+        "pipeline_id": "PIPE_028",
+        "city_id": "CITY_001",
+        "area_id": "AREA_001",
+        "material_id": "MAT_002",
+        "diameter_mm": 100,
+        "pressure_level": "MEDIUM",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.998796325137376,
+            49.20076562329305
+          ],
+          [
+            6.997364737994344,
+            49.20353327614149
+          ],
+          [
+            6.995880969312236,
+            49.206447833113145
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_029",
+      "properties": {
+        "pipeline_id": "PIPE_029",
+        "city_id": "CITY_001",
+        "area_id": "AREA_002",
+        "material_id": "MAT_001",
+        "diameter_mm": 80,
+        "pressure_level": "MEDIUM",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.00346695758868,
+            49.20404122979048
+          ],
+          [
+            7.004663574326865,
+            49.203701347259276
+          ],
+          [
+            7.006007249308031,
+            49.20315997313415
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PIPE_030",
+      "properties": {
+        "pipeline_id": "PIPE_030",
+        "city_id": "CITY_001",
+        "area_id": "AREA_003",
+        "material_id": "MAT_002",
+        "diameter_mm": 80,
+        "pressure_level": "LOW",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.012377467632226,
+            49.205579541539876
+          ],
+          [
+            7.010851032690579,
+            49.20531587165696
+          ],
+          [
+            7.009319889993691,
+            49.205346236517734
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+/* Admin master-data page */
+
+.city-card {
+  background: white;
+  border: 1px solid #e8edf2;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 35px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.city-card h2 {
+  margin: 8px 0;
+}
+
+.city-card p,
+.muted {
+  color: #788493;
+  font-size: 13px;
+}
+
+.city-icon {
+  font-size: 35px;
+  color: #247c91;
+}
+
+.admin-panel {
+  background: white;
+  border: 1px solid #e8edf2;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.file-count {
+  color: #247c91;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.upload-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.upload-card {
+  background: #fbfcfd;
+  border: 1px solid #e8edf2;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.file-icon {
+  background: #e9f2f7;
+  color: #247c91;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.step-number {
+  color: #a4afbb;
+}
+
+.upload-card h3 {
+  margin: 14px 0 5px;
+}
+
+.upload-card p {
+  color: #788493;
+  font-size: 13px;
+}
+
+.file-picker {
+  display: inline-block;
+  margin-top: 15px;
+  border: 1px solid #247c91;
+  color: #247c91;
+  padding: 9px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.file-picker input {
+  display: none;
+}
+
+.selected-file {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: #18764b;
+  overflow-wrap: anywhere;
+}
+
+.master-result {
+  background: #eaf6ef;
+  padding: 22px;
+  margin-top: 25px;
+  border-radius: 12px;
+  color: #176b43;
+}
+
+.master-result h2 {
+  margin-top: 0;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.summary-item {
+  background: white;
+  padding: 18px 10px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.summary-item strong {
+  font-size: 26px;
+}
+
+.summary-item span {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+  .upload-grid {
+    grid-template-columns: 1fr;
+  }
+}

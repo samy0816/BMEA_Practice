@@ -1,0 +1,9 @@
+{
+  "city_id": "CITY_001",
+  "city_name": "Demo Stadt",
+  "country": "Germany",
+  "coordinate_system": "EPSG:4326",
+  "status": "active",
+  "inspection_cycle_days": 365,
+  "note": "Synthetic demonstration data; not real infrastructure."
+}

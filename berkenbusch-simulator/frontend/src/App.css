@@ -1,0 +1,170 @@
+
+/* App shell: header, role navigation, shared page chrome */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f7fa;
+  color: #202b38;
+  font-family: Inter, Arial, sans-serif;
+}
+
+h1 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-bottom: 1px solid #e8edf2;
+  position: sticky;
+  top: 0;
+  z-index: 500;
+}
+
+.brand h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.brand span {
+  color: #788493;
+  font-size: 12px;
+}
+
+.view-nav {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #f1f4f8;
+  border-radius: 10px;
+}
+
+.view-tab {
+  border: none;
+  background: transparent;
+  color: #5b6878;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.view-tab:hover {
+  color: #202b38;
+}
+
+.view-tab.is-active {
+  background: white;
+  color: #245c70;
+  box-shadow: 0 1px 3px rgba(23, 43, 66, 0.16);
+}
+
+.role-badge,
+.active-badge {
+  background: #e8f5ee;
+  color: #18764b;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+
+.page-heading,
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.page-heading {
+  margin-bottom: 10px;
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin: 0 0 5px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #247c91;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.page-heading p,
+.section-heading p {
+  margin: 6px 0 0;
+  color: #788493;
+  font-size: 14px;
+}
+
+.primary-button {
+  background: #245c70;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 22px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: #b42318;
+  background: #fef0ef;
+  padding: 14px;
+  margin-top: 20px;
+  border-radius: 8px;
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    justify-content: center;
+  }
+
+  .page-heading,
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

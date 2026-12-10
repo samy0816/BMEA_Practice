@@ -1,0 +1,186 @@
+{
+  "type": "FeatureCollection",
+  "name": "gas_installations",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "GAS_001",
+      "properties": {
+        "installation_id": "GAS_001",
+        "city_id": "CITY_001",
+        "area_id": "AREA_001",
+        "installation_type": "REGULATOR_STATION",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.997114928550228,
+          49.204443661157065
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GAS_002",
+      "properties": {
+        "installation_id": "GAS_002",
+        "city_id": "CITY_001",
+        "area_id": "AREA_002",
+        "installation_type": "METERING_POINT",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.006153392908828,
+          49.206005099891534
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GAS_003",
+      "properties": {
+        "installation_id": "GAS_003",
+        "city_id": "CITY_001",
+        "area_id": "AREA_003",
+        "installation_type": "METERING_POINT",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.011830663924746,
+          49.20651076883341
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GAS_004",
+      "properties": {
+        "installation_id": "GAS_004",
+        "city_id": "CITY_001",
+        "area_id": "AREA_001",
+        "installation_type": "METERING_POINT",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.9971964795958,
+          49.20647049843469
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GAS_005",
+      "properties": {
+        "installation_id": "GAS_005",
+        "city_id": "CITY_001",
+        "area_id": "AREA_002",
+        "installation_type": "VALVE",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.003665306888427,
+          49.20850741436305
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GAS_006",
+      "properties": {
+        "installation_id": "GAS_006",
+        "city_id": "CITY_001",
+        "area_id": "AREA_003",
+        "installation_type": "METERING_POINT",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.0119682672983465,
+          49.20295113391083
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GAS_007",
+      "properties": {
+        "installation_id": "GAS_007",
+        "city_id": "CITY_001",
+        "area_id": "AREA_001",
+        "installation_type": "METERING_POINT",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.996693568043906,
+          49.203585922590136
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GAS_008",
+      "properties": {
+        "installation_id": "GAS_008",
+        "city_id": "CITY_001",
+        "area_id": "AREA_002",
+        "installation_type": "METERING_POINT",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.005760681767016,
+          49.20287585511467
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GAS_009",
+      "properties": {
+        "installation_id": "GAS_009",
+        "city_id": "CITY_001",
+        "area_id": "AREA_003",
+        "installation_type": "REGULATOR_STATION",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.010256353761728,
+          49.20867343141597
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GAS_010",
+      "properties": {
+        "installation_id": "GAS_010",
+        "city_id": "CITY_001",
+        "area_id": "AREA_001",
+        "installation_type": "VALVE",
+        "status": "ACTIVE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.996023024650372,
+          49.20431218195307
+        ]
+      }
+    }
+  ]
+}
