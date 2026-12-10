@@ -47,36 +47,6 @@ h1 {
   font-size: 12px;
 }
 
-.view-nav {
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-  background: #f1f4f8;
-  border-radius: 10px;
-}
-
-.view-tab {
-  border: none;
-  background: transparent;
-  color: #5b6878;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 9px 20px;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-.view-tab:hover {
-  color: #202b38;
-}
-
-.view-tab.is-active {
-  background: white;
-  color: #245c70;
-  box-shadow: 0 1px 3px rgba(23, 43, 66, 0.16);
-}
-
 .role-badge,
 .active-badge {
   background: #e8f5ee;
@@ -94,6 +64,84 @@ h1 {
   max-width: 1100px;
   margin: 40px auto;
   padding: 0 24px;
+}
+
+.account-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.account-name {
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.logout-button {
+  padding: 8px 12px;
+  border: 1px solid #d5dde5;
+  border-radius: 8px;
+  background: white;
+  color: #475569;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.auth-content {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  color: #202b38;
+}
+
+.login-card {
+  width: min(100%, 430px);
+  padding: 36px;
+  border: 1px solid #e8edf2;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 10px 35px rgba(23, 43, 66, 0.07);
+}
+
+.login-card h1 {
+  margin: 8px 0;
+  font-size: 28px;
+}
+
+.login-description,
+.login-hint {
+  color: #788493;
+  font-size: 13px;
+}
+
+.login-card label {
+  display: block;
+  margin-top: 20px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.login-card input {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.login-button {
+  width: 100%;
+  margin: 22px 0 14px;
+}
+
+.login-hint {
+  text-align: center;
 }
 
 .page-heading,
@@ -159,6 +207,11 @@ h1 {
 
 @media (max-width: 720px) {
   .topbar {
+    justify-content: center;
+  }
+
+  .account-controls {
+    flex-wrap: wrap;
     justify-content: center;
   }
 

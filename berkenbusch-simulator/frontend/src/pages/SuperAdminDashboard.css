@@ -1,0 +1,73 @@
+.superadmin-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.account-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: end;
+}
+
+.account-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.account-form input,
+.account-form select {
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #1f2937;
+  font: inherit;
+}
+
+.account-form .primary-button {
+  justify-self: start;
+  margin-top: 0;
+}
+
+.success-message {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #eaf6ef;
+  color: #176b43;
+}
+
+.user-table-wrap {
+  overflow-x: auto;
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.user-table th,
+.user-table td {
+  padding: 13px 10px;
+  border-bottom: 1px solid #e8edf2;
+}
+
+.user-table th {
+  color: #788493;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 650px) {
+  .account-form {
+    grid-template-columns: 1fr;
+  }
+}

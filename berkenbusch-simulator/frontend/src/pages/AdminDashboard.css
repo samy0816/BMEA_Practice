@@ -1,5 +1,153 @@
 /* Admin master-data page */
 
+.admin-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.admin-page .city-card {
+  margin: 0;
+}
+
+.admin-page .primary-button {
+  margin-top: 0;
+}
+
+.admin-actions,
+.assignment-form {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.secondary-button {
+  padding: 12px 18px;
+  border: 1px solid #245c70;
+  border-radius: 8px;
+  background: white;
+  color: #245c70;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.assignment-form label,
+.run-summary label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 190px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.assignment-form select,
+.run-summary select {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #1f2937;
+  font: inherit;
+  font-size: 14px;
+}
+
+.assignment-list {
+  margin-top: 20px;
+  border-top: 1px solid #e8edf2;
+}
+
+.assignment-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 4px;
+  border-bottom: 1px solid #e8edf2;
+  font-size: 14px;
+}
+
+.assignment-row strong {
+  color: #245c70;
+}
+
+.team-note {
+  margin-top: 16px;
+  color: #788493;
+  font-size: 13px;
+}
+
+.run-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.run-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) auto auto;
+  align-items: center;
+  gap: 18px;
+  padding: 13px 15px;
+  border: 1px solid #e8edf2;
+  border-radius: 9px;
+  background: #fbfcfd;
+  color: #475569;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.run-row.is-selected {
+  border-color: #247c91;
+  background: #f0f8fa;
+}
+
+.run-row span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.run-row small {
+  color: #788493;
+  font-size: 11px;
+}
+
+.run-summary {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 20px 0;
+}
+
+.run-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #788493;
+  font-size: 12px;
+}
+
+.run-summary strong {
+  color: #202b38;
+  font-size: 20px;
+}
+
+.admin-page .map-panel {
+  margin-top: 10px;
+}
+
 .city-card {
   background: white;
   border: 1px solid #e8edf2;
@@ -146,5 +294,10 @@
 @media (max-width: 650px) {
   .upload-grid {
     grid-template-columns: 1fr;
+  }
+
+  .run-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }
