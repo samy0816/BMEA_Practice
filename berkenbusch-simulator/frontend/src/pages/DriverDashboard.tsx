@@ -1,16 +1,7 @@
 ﻿import { useEffect, useRef, useState } from "react";
-import {
-  MapContainer,
-  TileLayer,
-  GeoJSON,
-  CircleMarker,
-  Popup,
-} from "react-leaflet";
-
 import type { FeatureCollection } from "geojson";
-
-import "leaflet/dist/leaflet.css";
-import { API_URL } from "../api";
+import { apiFetch, readApiError } from "../api";
+import MeasurementMap, { type Measurement } from "../components/MeasurementMap";
 import "./DriverDashboard.css";
 
 type Area = {
@@ -21,20 +12,6 @@ type Area = {
     [key: string]: unknown;
   };
   geometry: unknown;
-};
-
-type Measurement = {
-  measurement_id: string;
-  timestamp: string;
-  latitude: number;
-  longitude: number;
-  methane_ppm: number;
-  ethane_ppm: number;
-  wind_speed: number;
-  wind_direction: number;
-  driver_id: string;
-  area_id: string;
-  is_anomaly: boolean;
 };
 
 type UploadResponse = {
@@ -79,6 +56,7 @@ function DriverDashboard() {
   const [loadingAreas, setLoadingAreas] = useState(false);
   const [loadingMap, setLoadingMap] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [usingSynthetic, setUsingSynthetic] = useState(false);
 
   const [error, setError] = useState("");
 
@@ -91,12 +69,10 @@ function DriverDashboard() {
       setLoadingAreas(true);
 
       try {
-        const response = await fetch(
-          `${API_URL}/api/driver/areas`
-        );
+        const response = await apiFetch("/api/driver/areas");
 
         if (!response.ok) {
-          throw new Error("Could not retrieve areas");
+          throw new Error(await readApiError(response, "Could not retrieve areas."));
         }
 
         const data: FeatureCollection = await response.json();
@@ -135,13 +111,8 @@ function DriverDashboard() {
       try {
         const [areasResponse, pipelinesResponse] =
           await Promise.all([
-            fetch(`${API_URL}/api/driver/areas`),
-
-            fetch(
-              `${API_URL}/api/driver/areas/${encodeURIComponent(
-                selectedArea
-              )}/pipelines`
-            ),
+            apiFetch("/api/driver/areas"),
+            apiFetch(`/api/driver/areas/${encodeURIComponent(selectedArea)}/pipelines`),
           ]);
 
         if (!areasResponse.ok || !pipelinesResponse.ok) {
@@ -200,25 +171,18 @@ function DriverDashboard() {
       formData.append("measurements_file", measurementsFile);
       formData.append("route_file", routeFile);
 
-      const response = await fetch(
-        `${API_URL}/api/driver/measurements/upload`,
+      const response = await apiFetch(
+        "/api/driver/measurements/upload",
         {
           method: "POST",
           body: formData,
         }
       );
 
-      const data = await response.json();
-
       if (!response.ok) {
-        throw new Error(
-          typeof data.detail === "string"
-            ? data.detail
-            : JSON.stringify(data.detail || data)
-        );
+        throw new Error(await readApiError(response, "Measurement upload failed."));
       }
-
-      setUploadResult(data);
+      setUploadResult(await response.json());
     } catch (err) {
       setError(
         err instanceof Error
@@ -227,6 +191,25 @@ function DriverDashboard() {
       );
     } finally {
       setUploading(false);
+    }
+  }
+
+  async function handleSyntheticData() {
+    setError("");
+    setUploadResult(null);
+    setUsingSynthetic(true);
+    try {
+      const response = await apiFetch("/api/driver/measurements/use-synthetic", {
+        method: "POST",
+      });
+      if (!response.ok) {
+        throw new Error(await readApiError(response, "Could not load synthetic data."));
+      }
+      setUploadResult(await response.json());
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not load synthetic data.");
+    } finally {
+      setUsingSynthetic(false);
     }
   }
 
@@ -361,6 +344,14 @@ function DriverDashboard() {
               ? "Processing measurements..."
               : "Upload and process"}
           </button>
+          <button
+            type="button"
+            className="driver-secondary-button"
+            onClick={handleSyntheticData}
+            disabled={uploading || usingSynthetic || areas.length === 0}
+          >
+            {usingSynthetic ? "Preparing sample run…" : "Use synthetic data"}
+          </button>
 
           {(measurementsFile || routeFile) && !uploading && (
             <button
@@ -446,123 +437,15 @@ function DriverDashboard() {
         </section>
       )}
 
-      {/* MAP */}
-      <section className="map-panel">
-        <div className="driver-map-heading">
-          <div>
-            <h2>Pipeline and measurement map</h2>
-            <p>Selected area: {selectedAreaName || "None"}</p>
-          </div>
-
-          {loadingMap && <span>Loading map...</span>}
-        </div>
-
-        <MapContainer
-          center={[49.205, 7.005]}
-          zoom={14}
-          className="driver-map"
-        >
-          <TileLayer
-            attribution='&copy; OpenStreetMap contributors'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
-
-          {/* AREA BOUNDARY */}
-          {areaData && (
-            <GeoJSON
-              key={`area-${selectedArea}`}
-              data={areaData}
-              style={{
-                color: "#2563eb",
-                weight: 3,
-                fillOpacity: 0.08,
-              }}
-            />
-          )}
-
-          {/* PIPELINES */}
-          {pipelineData && (
-            <GeoJSON
-              key={`pipelines-${selectedArea}`}
-              data={pipelineData}
-              style={{
-                color: "#e76f00",
-                weight: 4,
-              }}
-            />
-          )}
-
-          {/* MEASUREMENT POINTS */}
-          {visibleMeasurements.map((measurement) => {
-            const anomaly = measurement.is_anomaly;
-
-            return (
-              <CircleMarker
-                key={measurement.measurement_id}
-                center={[
-                  measurement.latitude,
-                  measurement.longitude,
-                ]}
-                radius={anomaly ? 7 : 5}
-                pathOptions={{
-                  color: anomaly ? "#dc2626" : "#15803d",
-                  fillColor: anomaly ? "#ef4444" : "#22c55e",
-                  fillOpacity: 0.85,
-                  weight: 1,
-                }}
-              >
-                <Popup>
-                  <div className="driver-popup">
-                    <strong>{measurement.measurement_id}</strong>
-
-                    <p>Methane: {measurement.methane_ppm} ppm</p>
-
-                    <p>Ethane: {measurement.ethane_ppm} ppm</p>
-
-                    <p>Timestamp: {measurement.timestamp}</p>
-
-                    <p>Driver: {measurement.driver_id}</p>
-
-                    <p>Area: {measurement.area_id}</p>
-
-                    <strong
-                      className={
-                        anomaly ? "driver-anomaly" : "driver-normal"
-                      }
-                    >
-                      {anomaly
-                        ? "High methane reading"
-                        : "Normal reading"}
-                    </strong>
-                  </div>
-                </Popup>
-              </CircleMarker>
-            );
-          })}
-        </MapContainer>
-
-        <div className="driver-map-legend">
-          <span>
-            <i className="driver-area-legend" />
-            Area boundary
-          </span>
-
-          <span>
-            <i className="driver-pipeline-legend" />
-            Pipeline network
-          </span>
-
-          <span>
-            <i className="driver-normal-legend" />
-            Normal reading
-          </span>
-
-          <span>
-            <i className="driver-anomaly-legend" />
-            High methane reading
-          </span>
-        </div>
-      </section>
+      {loadingMap && <p>Loading map…</p>}
+      {areas.length > 0 && (
+        <MeasurementMap
+          areaData={areaData}
+          pipelineData={pipelineData}
+          measurements={visibleMeasurements}
+          selectedArea={selectedAreaName}
+        />
+      )}
     </div>
   );
 }

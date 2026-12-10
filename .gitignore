@@ -26,3 +26,7 @@ dist-ssr/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local platform accounts, assignments, and per-admin uploads
+berkenbusch-simulator/backend/uploads/platform.sqlite3
+berkenbusch-simulator/backend/uploads/admins/

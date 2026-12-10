@@ -55,16 +55,19 @@ def make_installations(bounds,count,rng):
         feats.append(feature(gid,props,geom))
     return {"type":"FeatureCollection","name":"gas_installations","features":feats}
 
-def make_route(bounds,n,rng):
+def make_route(bounds,n,rng,area_ids=None):
     route=[]
-    for aid in ["AREA_001","AREA_002","AREA_003"]:
+    selected_areas = area_ids if area_ids is not None else bounds
+    for aid in selected_areas:
+        if aid not in bounds:
+            raise ValueError(f"Unknown area ID: {aid}")
         x1,y1,x2,y2=bounds[aid]
         for j in range(n):
             t=j/max(n-1,1); lon=x1+t*(x2-x1); lat=(y1+y2)/2+.0012*math.sin(t*math.pi*2)
             route.append((lon+rng.uniform(-.00008,.00008),lat+rng.uniform(-.00008,.00008),aid))
     return route
 
-def write_measurements(path,route,count,rng):
+def write_measurements(path,route,count,rng,driver_id="USR_002"):
     path.parent.mkdir(parents=True,exist_ok=True); start=datetime(2026,6,1,8,0,0,tzinfo=timezone.utc)
     anomalies={int(count*.28),int(count*.63),int(count*.82)}
     with path.open("w",newline="",encoding="utf-8") as f:
@@ -78,7 +81,7 @@ def write_measurements(path,route,count,rng):
             if i in anomalies: methane,ethane=rng.uniform(7,15),rng.uniform(.8,2.2)
             ts=(start+timedelta(seconds=i)).isoformat().replace("+00:00","Z")
             w.writerow([f"M_{i+1:05d}",ts,f"{lat:.6f}",f"{lon:.6f}",f"{methane:.2f}",f"{ethane:.2f}",
-                        f"{rng.uniform(.5,6):.2f}",rng.randint(0,359),"USR_002",aid])
+                        f"{rng.uniform(.5,6):.2f}",rng.randint(0,359),driver_id,aid])
 
 def write_kmz(path,route):
     coords=" ".join(f"{lon:.6f},{lat:.6f},0" for lon,lat,_ in route)
@@ -91,7 +94,8 @@ def write_kmz(path,route):
     path.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(path,"w",zipfile.ZIP_DEFLATED) as zf: zf.writestr("doc.kml",kml)
 
-def generate(output,pipelines=30,installations=10,measurements=2000,points_per_area=80,seed=42):
+def generate(output,pipelines=30,installations=10,measurements=2000,points_per_area=80,seed=42,
+             area_ids=None,driver_id="USR_002"):
     rng=random.Random(seed); root=Path(output)
     config,master,measured=root/"01_configuration",root/"02_master_data",root/"03_measurements"
     for folder in (config,master,measured): folder.mkdir(parents=True,exist_ok=True)
@@ -111,8 +115,8 @@ def generate(output,pipelines=30,installations=10,measurements=2000,points_per_a
         w.writerows([{"material_id":"MAT_001","material_name":"PE","category":"PLASTIC"},
                      {"material_id":"MAT_002","material_name":"Steel","category":"METAL"},
                      {"material_id":"MAT_003","material_name":"Cast Iron","category":"METAL"}])
-    route=make_route(bounds,points_per_area,rng)
-    write_measurements(measured/"measurements.csv",route,measurements,rng)
+    route=make_route(bounds,points_per_area,rng,area_ids)
+    write_measurements(measured/"measurements.csv",route,measurements,rng,driver_id)
     write_kmz(measured/"measurement_route.kmz",route)
     readme = (
       "SYNTHETIC DATASET - NOT REAL INFRASTRUCTURE\n\n"
@@ -136,5 +140,8 @@ if __name__=="__main__":
     p.add_argument("--measurements",type=int,default=2000)
     p.add_argument("--points-per-area",type=int,default=80)
     p.add_argument("--seed",type=int,default=42)
+    p.add_argument("--area-id",action="append",dest="area_ids")
+    p.add_argument("--driver-id",default="USR_002")
     a=p.parse_args()
-    generate(a.output,a.pipelines,a.installations,a.measurements,a.points_per_area,a.seed)
+    generate(a.output,a.pipelines,a.installations,a.measurements,a.points_per_area,a.seed,
+             a.area_ids,a.driver_id)
